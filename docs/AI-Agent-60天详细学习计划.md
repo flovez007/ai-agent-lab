@@ -197,37 +197,37 @@
 - 理论问题：①延迟主要花在哪，怎么测？
 - 代码产出：里程碑③ + 延迟数据
 
-## 第 7 周 Java 集成周
+## 第 7 周 记忆与知识深化（原 Java 集成周，Spring AI 已跳过）
 
-### Day 31 Spring AI 入门
-- 学什么：Spring AI 文档 ChatClient 与工具
-- 重点：Java 侧模型调用与 @Tool
-- 理论问题：①Java 直连模型和调 Python 服务的取舍？
-- 代码产出：Java 版最小 Agent
+### Day 31 AOCI 实操
+- 学什么：AOCI-CODE 文档；给 kidgrow 仓库建认知索引
+- 重点：索引条目质量、增量维护、token 成本实测
+- 理论问题：①索引条目写什么才对 Agent 有用？②索引过期了会发生什么、怎么发现？
+- 代码产出：kidgrow 认知索引 + 建索引成本账
 
-### Day 32 跨服务调用
-- 学什么：Java 调 Python Agent 服务；超时/重试/熔断
-- 重点：故障降级、幂等
-- 理论问题：①Agent 调用为什么不能无脑重试？②熔断打开时用户看到什么？
-- 代码产出：带熔断的调用链
+### Day 32 长期记忆落地
+- 学什么：Mem0 文档；用户偏好/事实记忆接入你的 Agent
+- 重点：写入策略、召回时机、记忆纠正
+- 理论问题：①什么该自动记、什么必须用户确认？②记忆冲突时以谁为准？
+- 代码产出：带长期记忆的 Agent
 
-### Day 33 网关层
-- 学什么：鉴权、限流、审计日志、成本统计
-- 重点：一次调用全链路可查
-- 理论问题：①限流按什么维度（用户/成本/并发）？
-- 代码产出：网关一层落地
+### Day 33 知识库增量更新
+- 学什么：文档变更检测、增量重嵌入、版本与回滚
+- 重点：知识新鲜度、删除同步
+- 理论问题：①知识库和源数据不一致时用户会看到什么？②全量重建和增量更新的取舍？
+- 代码产出：增量更新管线
 
-### Day 34 对比实验
-- 学什么：Java 直连 vs 调 Python Agent
-- 重点：延迟/代码量/可维护性数据
-- 理论问题：①什么团队结构适合哪种分工？
-- 代码产出：对比数据表
+### Day 34 记忆与知识的边界实验
+- 学什么：同一问题分别用 RAG 知识、长期记忆、认知索引回答
+- 重点：成本/准确率/延迟三方对比
+- 理论问题：①什么信息放知识库、什么放记忆、什么放索引？
+- 代码产出：三方对比数据表
 
-### Day 35 选型文章
-- 学什么：写《Python Agent 核心 + Java 业务网关的分工》
-- 重点：用自己的数据支撑结论
-- 理论问题：①你的分工结论在什么条件下会反转？
-- 代码产出：可发布文章；矩阵更新
+### Day 35 记忆架构设计文
+- 学什么：写《Agent 的记忆与知识架构》设计文档
+- 重点：四种记忆形态的选型结论
+- 理论问题：①你的架构在什么规模下会失效？
+- 代码产出：可发布文章；矩阵更新记忆行
 
 ## 第 8 周 LangGraph 进阶与多 Agent
 
@@ -281,11 +281,11 @@
 - 理论问题：①MCP 工具被提示注入利用的风险在哪？
 - 代码产出：异常用例全过
 
-### Day 44 跨语言调用
-- 学什么：Spring AI MCP 文档；Java 客户端调你的 Server
-- 重点：协议的语言无关性
+### Day 44 跨客户端调用
+- 学什么：用现成 MCP 客户端（Cursor/Claude Desktop 等）调你的 Server
+- 重点：协议的客户端无关性、兼容性坑
 - 理论问题：①协议标准化对生态意味着什么？
-- 代码产出：Java 跨语言调通
+- 代码产出：第三方客户端调通你的 Server
 
 ### Day 45 里程碑④
 - 学什么：MCP Server 整理成可开源仓库
@@ -410,24 +410,33 @@
 官方文档：
 - FastAPI 中文文档：https://fastapi.tiangolo.com/zh/ （Day 13、28）
 - Pydantic 文档：https://docs.pydantic.dev/ （Day 6、13）
-- Spring AI 文档：https://docs.spring.io/spring-ai/reference/ （Day 31、44）
-- LangGraph 文档：https://langchain-ai.github.io/langgraph/ （Day 26、27、36、37）
+- - LangGraph 文档：https://langchain-ai.github.io/langgraph/ （Day 26、27、36、37）
 - MCP 官方文档：https://modelcontextprotocol.io/ （Day 41–43）
 - TokenHub 文档：https://cloud.tencent.com/document/product/1823 （Day 1、3、4）
 - Ollama：https://ollama.com/ （Day 54）
 
 记忆专题：
-- AOCI-CODE（仓库认知索引，MCP）：https://github.com/aoci-spec/aoci-code （Day 23）
-- Mem0（长期记忆层）：https://github.com/mem0ai/mem0 （Day 23 对照）
+- AOCI-CODE（仓库认知索引，MCP）：https://github.com/aoci-spec/aoci-code （Day 23、31）
+- Mem0（长期记忆层）：https://github.com/mem0ai/mem0 （Day 23 对照、32 实操）
 
 源码定向读：
 - smolagents：https://github.com/huggingface/smolagents （Day 14）
 - OpenAI Agents SDK：https://github.com/openai/openai-agents-python （Day 14 对照）
 - LangGraph：https://github.com/langchain-ai/langgraph （Day 40）
 - FastMCP：https://github.com/PrefectHQ/fastmcp （Day 42 对照）
-- Spring AI：https://github.com/spring-projects/spring-ai （Day 31 对照）
 
 你的工具：
 - 学习仓库：https://github.com/flovez007/ai-agent-lab
 - Gemini Notebook（闪卡/测验/音频概览）：https://notebooklm.google.com/
 - Gemini Deep Research：https://gemini.google.com/
+
+## 新鲜度核查（2026-12-31 重检）
+
+- Hello-Agents：91K+ star，2026-12-16 仍在更新，16 章含记忆/上下文工程/MCP/Agent Skills 对比——当前有效。
+- All-in-RAG：2025-06 建仓持续更新，含 GraphRAG/Agentic RAG——当前有效。
+- LangGraph：1.0 于 2025-10 发布并承诺 2.0 前无破坏性变更，2026-12 已到 1.3.x——学 1.x API，三年内不过时；锁定版本学习。
+- MCP：协议当前版 2026-07-28（无状态 HTTP 演进）——概念层稳定，传输细节以官方文档为准。
+- 吴恩达 Agentic AI / LangGraph Academy / MCP 短课：概念与模式层内容，不随版本过期。
+- 视频辅助：黑马 2026 版 LangChain+LangGraph（2026-03）、尚硅谷 2026 版 LangChain（2026-06）均为当年新课。
+- 付费课结论：暂不需要。免费官方源已覆盖全部内容且更新更快；付费课的价值在答疑和项目陪跑，等第 6 周后若卡壳再考虑。
+- 防过期机制：每月 1 号监督复检一次版本与链接，框架大版本变化时调整对应周任务。
